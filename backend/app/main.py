@@ -20,6 +20,7 @@ from app.ai.routes import ai_router, chat_router
 from app.ai.service import AiProviderService
 from app.api.router import api_router
 from app.api.routes.health import router as health_router
+from app.observability.telemetry import RequestTelemetry
 from app.conversations.repository import ConversationRepository
 from app.conversations.service import ConversationService
 from app.core.config import settings
@@ -104,6 +105,8 @@ def create_app(
     app.state.ai_router = ai_router_instance
     app.state.ai_orchestrator_service = orchestrator_service
     app.state.cost_guard = cost_guard
+    request_telemetry = RequestTelemetry()
+    app.state.request_telemetry = request_telemetry
     app.include_router(health_router)
     app.include_router(api_router, prefix="/api/v1")
     app.include_router(chat_router)
@@ -113,10 +116,18 @@ def create_app(
         started_at = time.perf_counter()
         response = await call_next(request)
         elapsed_ms = (time.perf_counter() - started_at) * 1000
+        route = request.scope.get("route")
+        route_label = getattr(route, "path", request.url.path)
+        request_telemetry.record(
+            method=request.method,
+            route=route_label,
+            status_code=response.status_code,
+            duration_ms=elapsed_ms,
+        )
         logger.info(
             "%s %s -> %s (%.1f ms)",
             request.method,
-            request.url.path,
+            route_label,
             response.status_code,
             elapsed_ms,
         )
