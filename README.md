@@ -125,3 +125,12 @@ Non sono implementati account, abbonamenti, sincronizzazione cloud, memoria sema
 4. Preparare packaging, firma e distribuzione macOS dopo le verifiche di sicurezza e qualità.
 5. Introdurre capacità operative future (Task Engine, Planning Engine, Module Engine) con permessi granulari.
 # J.A.C.K.
+
+## Evoluzione architetturale: OpenJarvis-inspired
+
+La direzione evolutiva di J.A.C.K. prende OpenJarvis come riferimento per le primitive Intelligence, Engine, Agents, Tools & Memory e Learning. Non è una riscrittura: Flutter, FastAPI, SQLite, Keychain, AI Hub, chat multi-provider, conversazioni e Knowledge Core restano la base del prodotto.
+
+- [Architettura target e piano di adozione](docs/architecture/OPENJARVIS_ADOPTION.md)
+- [Modello di sicurezza e permessi](docs/architecture/SECURITY_MODEL.md)
+
+Le nuove capacità saranno introdotte per milestone, con test di regressione e compatibilità API/database. Gli agenti partiranno read-only; accesso a file, shell, automazioni e azioni di sistema resteranno disabilitati finché non saranno implementati permessi espliciti e approvazione umana. Il Cost Guard continuerà a bloccare i modelli a pagamento.
