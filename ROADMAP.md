@@ -4,6 +4,28 @@
 **Branch:** `main` — commit V1.0/V1.1 integrato `acaf71d`; configurazione piattaforme `e0fb81e`. Nessun tag o push effettuato.
 **Stack:** Flutter 3.47.9 / Dart 3.13.7 (macOS), FastAPI backend, SQLite, macOS Keychain.
 
+## Nuova direzione approvata — OpenJarvis-inspired (25 Dic 2026)
+
+La roadmap V1.1 seguente resta come storico delle funzionalità consegnate. La nuova direzione architetturale descritta in [OPENJARVIS_ADOPTION.md](docs/architecture/OPENJARVIS_ADOPTION.md) sostituisce il precedente vincolo di non avviare ulteriori fasi: l'evoluzione procede ora per milestone controllate, senza riscrivere il prodotto.
+
+| Milestone | Ambito | Criterio principale |
+|---|---|---|
+| M0 — Baseline | inventario, contratti, documentazione e regressioni | preservare il comportamento V1.1 |
+| M1 — Intelligence & Engine | catalogo coerente, routing/policy, timeout, tracing tecnico | Cost Guard sempre attivo; nessun fallback premium |
+| M2 — Tools & Memory | tool protocol tipizzato, registry, accesso scoped a memoria/conversazioni | permessi espliciti e test |
+| M3 — Agent Runtime | workflow e agenti read-only | limiti di esecuzione e approvazione umana |
+| M4 — Learning & Performance | benchmark, metriche locali, valutazioni | nessun contenuto personale nei log |
+| M5 — UX integration | integrazione incrementale in Flutter | design e flussi esistenti preservati |
+
+### Regole di avanzamento
+
+- Ogni milestone deve essere verificata prima di iniziare quella successiva.
+- Non si sostituiscono provider, storage o schermate funzionanti senza una ragione tecnica dimostrata.
+- Non si aggiungono dipendenze se la standard library o lo stack attuale sono sufficienti.
+- Non si abilitano shell, accesso arbitrario al filesystem, processi o automazioni di sistema.
+- I test devono essere eseguiti nell'ambiente appropriato; non dichiarare verifiche non eseguite.
+- Le modifiche restano sul branch di lavoro e non vengono unite a main senza review.
+
 ## Stato FASE 1 — COMPLETAMENTO V1.1 (conclusa)
 
 | Intervento | Stato | Note |
@@ -30,4 +52,4 @@
 
 ## Prossimo passo
 
-La FASE 2 (Pianificazione / task management) non è dichiarata completata. Non iniziare la FASE 3.
+Completare M0 con l'inventario tecnico e la baseline dei test, quindi iniziare M1. La pianificazione/task management resta una capacità separata e non viene dichiarata completata né rimossa.
