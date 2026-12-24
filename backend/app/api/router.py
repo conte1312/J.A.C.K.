@@ -8,11 +8,13 @@ from app.ai.routes import ai_router, chat_router
 from app.api.dependencies import AiProviderServiceDep, get_ai_provider_service
 from app.api.routes.info import router as info_router
 from app.api.routes.memories import router as memories_router
+from app.api.routes.observability import router as observability_router
 from app.conversations.routes import router as conversations_router
 
 api_router = APIRouter()
 api_router.include_router(info_router)
 api_router.include_router(memories_router)
+api_router.include_router(observability_router)
 api_router.include_router(ai_router)
 api_router.include_router(conversations_router)
 
