@@ -75,6 +75,10 @@ Existing IDs, titles, content, and timestamps are preserved. Historical records 
 
 Memory categories are `identity`, `work`, `projects`, `people`, `technical`, `preferences`, `events`, and `other`. Old category strings remain accepted by the existing memory endpoints and are returned as their v2 values.
 
+### Observability endpoint
+
+- `GET /api/v1/observability/summary` — restituisce metriche aggregate delle richieste HTTP (campione limitato in memoria, durata media/p95, conteggi per status e route). Non registra prompt, risposte, credenziali o query string. I dati sono effimeri e vengono azzerati al riavvio del backend.
+
 ### Memory endpoints
 
 - `GET /api/v1/memories` — list/search with optional `q`, `category`, and `excluded` filters.
